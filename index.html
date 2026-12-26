@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>ASNB Investment Suite | Hybrid Portfolio, Protection &amp; Legacy Planning</title>
+<title>ASNB Investment Suite | Hybrid Portfolio, Protection</title>
 <!-- Include Chart.js for visualization -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <!-- Include jsPDF for simple PDF report export -->
@@ -249,11 +249,10 @@ body{padding:0;background:#f3f6fa}.app-shell{display:flex;min-height:100vh}
 <div class="nav-label">ASB INVESTMENT</div>
 <button class="nav-item" data-target="module-fixed"><span>▤</span> Fixed-Variable Calculator</button>
 <button class="nav-item" data-target="module-asb-plus"><span>✦</span> ASB Plus</button>
-<button class="nav-item" data-target="module-fpsp"><span>▦</span> ASB FPSP</button>
+<button class="nav-item" data-target="module-target"><span>◎</span> Target</button>
 <div class="nav-label">FINANCIAL PLANNING</div>
 <button class="nav-item" data-target="module-zakat"><span>◉</span> Zakat Calculator</button>
 <button class="nav-item" data-target="module-covr"><span>♡</span> ASNB COVR Hidupmu</button>
-<button class="nav-item" data-target="module-legacy"><span>⌂</span> Trust &amp; Will Planning</button>
 <div class="sidebar-note">Planning estimates only. Confirm product terms, eligibility and fees with ASNB or the relevant provider.</div>
 </aside>
 
@@ -502,89 +501,21 @@ body{padding:0;background:#f3f6fa}.app-shell{display:flex;min-height:100vh}
 </div>
 </section>
 
-<!-- 4. ASB FPSP -->
-<section class="module-panel" id="module-fpsp">
-<div class="module-heading">
-  <h1>ASB Financial Planning Solution Package (FPSP)</h1>
-  <p>Compare the two FPSP packages, review their fund allocations and estimate a one-year investment outcome.</p>
-</div>
-<div class="card">
-  <h2>1. Select FPSP Package</h2>
-  <div class="form-grid">
-    <div class="input-group">
-      <label for="fpspPackage">Investment Package</label>
-      <select id="fpspPackage">
-        <option value="1">Package 1 – ASN Sara / ASN Sukuk</option>
-        <option value="2">Package 2 – ASN Equity 5 / ASN Imbang 2</option>
-      </select>
-    </div>
-  </div>
-  <div class="result-box">
-    <h3 id="fpspPackageTitle">Package 1</h3>
-    <p><strong>Fixed-Price Funds:</strong> ASM / ASM 3</p>
-    <p><strong>Variable-Price Funds:</strong> <span id="fpspVariableFunds">ASN Sara 1 / ASN Sara 2 / ASN Sukuk</span></p>
-    <p><strong>Allocation:</strong> 40% Fixed-Price + 60% Variable-Price</p>
-    <p><strong>Lock-in Period:</strong> <span id="fpspLockPeriod">3 months</span></p>
-    <p><strong>Variable-Price Sales Charge:</strong> 1.50%</p>
-  </div>
-</div>
-<div class="card">
-  <h2>2. Investment Inputs</h2>
-  <div class="form-grid">
-    <div class="input-group">
-      <label for="fpspCapital">Total Investment Capital (RM)</label>
-      <input id="fpspCapital" type="number" min="10000" max="30000" step="100" value="10000"/>
-      <small>Illustrative FPSP 2026 transaction range: RM10,000–RM30,000.</small>
-    </div>
-    <div class="input-group">
-      <label for="fpspFixedRate">Estimated Fixed-Price Return (% p.a.)</label>
-      <input id="fpspFixedRate" type="number" min="0" step="0.01" value="5.5"/>
-    </div>
-    <div class="input-group">
-      <label for="fpspVariableRate">Estimated Variable-Price Return (% p.a.)</label>
-      <input id="fpspVariableRate" type="number" step="0.01" value="6"/>
-    </div>
-    <div class="input-group">
-      <label for="fpspSalesChargeRate">Variable-Price Sales Charge (%)</label>
-      <input id="fpspSalesChargeRate" type="number" min="0" step="0.01" value="1.00"/>
-      <small>Editable. Update this rate when ASNB's applicable sales charge changes.</small>
-    </div>
-  </div>
-  <p class="hint">This calculator uses a 60% variable-price and 40% fixed-price allocation. The variable-price sales charge is editable so users can update it according to the applicable ASNB terms. Return rates are editable assumptions for simulation only; actual returns are not guaranteed. Please confirm current campaign eligibility and terms with ASNB.</p>
-  <p id="fpspInputMessage" class="hint" role="status"></p>
-  <button type="button" id="calculateFPSP">Calculate FPSP</button>
-</div>
-<div class="card">
-  <h2>3. Investment Allocation</h2>
-  <div class="results-grid">
-    <div class="result-box"><h3>Fixed-Price Allocation (40%)</h3><div class="value" id="fpspFixedAmount">RM 0.00</div><p>ASM / ASM 3</p></div>
-    <div class="result-box"><h3>Variable-Price Allocation (60%)</h3><div class="value" id="fpspVariableAmount">RM 0.00</div><p id="fpspVariableFundResult">ASN Sara 1 / ASN Sara 2 / ASN Sukuk</p></div>
-    <div class="result-box warning"><h3>Variable-Price Sales Charge</h3><div class="value" id="fpspCharge">RM 0.00</div></div>
-    <div class="result-box profit"><h3>Net Invested Capital</h3><div class="value" id="fpspNetCapital">RM 0.00</div></div>
-  </div>
-</div>
-<div class="card">
-  <h2>4. Estimated One-Year Returns</h2>
-  <div class="results-grid">
-    <div class="result-box"><h3>Fixed-Price Estimated Return</h3><div class="value" id="fpspFixedReturn">RM 0.00</div></div>
-    <div class="result-box"><h3>Variable-Price Estimated Return</h3><div class="value" id="fpspVariableReturn">RM 0.00</div></div>
-    <div class="result-box profit"><h3>Total Estimated Return</h3><div class="value" id="fpspReturn">RM 0.00</div></div>
-    <div class="result-box profit"><h3>Estimated Value After One Year</h3><div class="value" id="fpspEnding">RM 0.00</div></div>
-  </div>
-  <p class="hint">This simplified illustration applies the selected annual return assumptions to the initial allocations for one year. It does not forecast actual NAV movements, distribution timing or reinvestment. Variable-price fund values can rise or fall.</p>
-</div>
-<div class="card">
-  <h2>5. Important FPSP Information</h2>
-  <ul>
-    <li>Both packages use a 60:40 allocation: 60% variable-price funds and 40% fixed-price funds.</li>
-    <li>Package 1 has a three-month lock-in period; Package 2 has a one-month lock-in period.</li>
-    <li>The variable-price sales charge is applied only to the variable-price allocation. Enter the applicable rate in the Investment Inputs section; no sales charge is calculated on the fixed-price allocation.</li>
-    <li>Fixed-price fund units are subject to availability.</li>
-    <li>During the lock-in period, redemption, transfer-out and switching-out are not allowed.</li>
-  </ul>
-  <p class="hint">This calculator is an educational simulation, not an official ASNB quotation or guarantee. Participating funds, unit availability, eligibility and campaign conditions are subject to ASNB's official terms.</p>
-  <p><a href="https://www.asnb.com.my/campaign/fpsp-2026/" target="_blank" rel="noopener">View Official ASNB FPSP 2026 Information</a></p>
-</div>
+<!-- TARGET PLANNER -->
+<section class="module-panel" id="module-target">
+<div class="module-heading"><h1>Target</h1><p>Set the profit or units you want, and see how much to invest, for how long, and in which fund.</p></div>
+<div class="card"><h2>1. Your Target</h2><div class="form-grid"><div class="input-group"><label for="tgType">I want to reach</label><select id="tgType"><option value="profit">Total profit (RM)</option><option value="units">Total investment units</option></select></div>
+<div class="input-group"><label for="tgAmount">Target amount</label><input id="tgAmount" type="number" min="0" value="10000" /></div>
+<div class="input-group"><label for="tgYears">Reach it within (years)</label><input id="tgYears" type="number" min="0" value="5" max="50"/></div>
+<div class="input-group"><label for="tgMonthly">Monthly budget (RM)</label><input id="tgMonthly" type="number" min="0" value="500" /></div>
+<div class="input-group"><label for="tgLump">Lump sum available now (RM)</label><input id="tgLump" type="number" min="0" value="5000" /></div>
+<div class="input-group"><label for="tgAge">Investor age</label><input id="tgAge" type="number" min="0" value="30" /></div>
+<div class="input-group"><label for="tgWho">Investor category</label><select id="tgWho"><option value="bumi">Bumiputera</option><option value="other">Non-Bumiputera</option></select></div>
+<div class="input-group"><label for="tgRisk">Risk comfort</label><select id="tgRisk"><option value="low">Low: avoid price drops</option><option value="mid">Medium: some ups and downs</option><option value="high">High: growth, can fall</option></select></div>
+<div class="input-group"><label for="tgPrice">Price type</label><select id="tgPrice"><option value="auto">Recommend for me</option><option value="fixed">Fixed price</option><option value="variable">Variable price</option></select></div>
+<div class="input-group"><label for="tgMethod">How to invest</label><select id="tgMethod"><option value="auto">Recommend for me</option><option value="monthly">Monthly</option><option value="lump">Lump sum</option></select></div>
+</div></div>
+<div class="card"><h2>2. Your Plan</h2><div class="results-grid" id="tgResults" aria-live="polite"></div><p class="hint" id="tgWhy"></p><div class="chart-container"><canvas id="tgChart"></canvas></div><button type="button" class="secondary" id="tgPdf">Export My Plan Flowchart to PDF</button><p class="hint">Estimates only, not advice or a guarantee. Returns are assumptions; variable-price funds also assume a 2% sales charge and a RM1.00 unit price. Variable prices can fall and you can lose capital. Check current prices, eligibility and terms with ASNB.</p></div>
 </section>
 
 <!-- 5. ZAKAT CALCULATOR (Class A first, Class B second) -->
@@ -713,152 +644,6 @@ body{padding:0;background:#f3f6fa}.app-shell{display:flex;min-height:100vh}
   <p class="hint">The 60-day critical illness waiting period applies to specified conditions listed in the Product Disclosure Sheet, including cancer, heart attack, coronary artery bypass surgery, serious coronary artery disease, and angioplasty/invasive coronary artery treatment. This summary is not a substitute for the full takaful certificate.</p>
   <p class="hint">Educational illustration only. Confirm the latest plan details, eligibility, benefit schedule and certificate wording with ASNB / Takaful Ikhlas before subscribing or making a claim.</p>
   <p><a href="https://www.asnb.com.my/campaign/asnb-covr" target="_blank" rel="noopener">View official ASNB COVR information</a> · <a href="https://www.asnb.com.my/img/covr/helaian%20produk/IKHLAS%20IDAMAN%20%2887%29_PDS%20v10.6%20%28ENG%29_ASNB%20%28clean%29.pdf" target="_blank" rel="noopener">View Takaful Product Disclosure Sheet (PDF)</a></p>
-</div>
-</section>
-
-<!-- 7. TRUST & WILL PLANNING -->
-<section class="module-panel" id="module-legacy">
-<div class="module-heading"><h1>Trust &amp; Will Planning</h1><p>Explore ASNB estate-planning options, eligibility, indicative claim timelines and estimated fees.</p></div>
-
-<div class="card">
-<h2>1. Estate Planning Overview</h2>
-<p>Estate planning helps a unit holder specify how eligible ASNB investments should be transferred or administered after death. ASNB provides Hibah Amanah and Trust Declaration services. A conventional will and estate administration follow a different legal process.</p>
-<div class="form-grid">
-  <div class="input-group">
-    <label for="legacyStatus">Current Planning / Registration Status</label>
-    <select id="legacyStatus">
-      <option value="none">No ASNB estate-planning registration</option>
-      <option value="hibah">ASNB Hibah Amanah</option>
-      <option value="trust">ASNB Trust Declaration</option>
-      <option value="will">Conventional Will</option>
-    </select>
-  </div>
-  <div class="input-group">
-    <label for="estateBalance">ASNB Investment Balance (RM)</label>
-    <input id="estateBalance" type="number" min="0" step="0.01" value="50000" />
-  </div>
-</div>
-<div class="result-box"><h3>Selected Planning Status</h3><div class="value" id="legacyStatusText">No ASNB estate-planning registration</div><p class="hint" id="legacyStatusNote">This is an educational comparison and does not determine legal eligibility.</p></div>
-</div>
-
-<div class="card">
-<h2>2. Estate Planning Method Comparison</h2>
-<div class="scrollable-table">
-<table class="asnb-table">
-<thead><tr><th>Method</th><th>Who it is intended for</th><th>How ASNB investments are handled</th><th>Important note</th></tr></thead>
-<tbody>
-<tr><td><strong>Hibah Amanah</strong></td><td>Eligible Muslim Malaysian ASNB unit holders aged 18 and above.</td><td>Registered ASNB units are distributed to the named Hibah Donees after the donor's death according to the Hibah Deed.</td><td>Minimum 1,000 eligible units in each registered fund must be maintained; up to 10 donees.</td></tr>
-<tr><td><strong>Trust Declaration</strong></td><td>Eligible non-Muslim Malaysian ASNB unit holders aged 18 and above.</td><td>ASNB manages the trust asset and distributes registered units to named Donees after the donor's death according to the Trust Deed.</td><td>Minimum 1,000 eligible units in each registered fund must be maintained; up to 10 donees.</td></tr>
-<tr><td><strong>Conventional Will</strong></td><td>People who want to set out instructions for their estate under applicable law.</td><td>ASNB's illustrative process describes a Grant of Probate and payment of the ASNB units to the executor, who administers the estate.</td><td>A will does not automatically bypass probate or other estate-administration requirements.</td></tr>
-<tr><td><strong>No estate-planning document</strong></td><td>Unit holders who have not made an estate-planning arrangement.</td><td>Beneficiaries / heirs may need to obtain the relevant estate-administration authority before claiming.</td><td>Process and distribution depend on the applicable law and the circumstances of the estate.</td></tr>
-</tbody>
-</table>
-</div>
-<p class="hint">Hibah Amanah and Trust Declaration are ASNB services with different donor eligibility requirements. This dashboard does not decide which arrangement is legally suitable for an individual.</p>
-</div>
-
-<div class="card">
-<h2>3. Eligibility &amp; Important Conditions</h2>
-<div class="two-column">
-  <div class="result-box">
-    <h3>ASNB Hibah Amanah</h3>
-    <ul>
-      <li>Muslim Malaysian ASNB unit holder, age 18 or above.</li>
-      <li>Minimum 1,000 units in each registered fund, excluding units under financing, collateral or EPF Members Investment Scheme.</li>
-      <li>The 1,000-unit minimum must be maintained in each registered fund during the Hibah Amanah period.</li>
-      <li>Up to 10 individual Hibah Donees.</li>
-      <li>A legal guardian must be appointed for a Donee below 18 years old.</li>
-      <li>100% of the wholly-owned units in each registered fund must be allocated among the named Donees.</li>
-    </ul>
-  </div>
-  <div class="result-box">
-    <h3>ASNB Trust Declaration</h3>
-    <ul>
-      <li>Non-Muslim Malaysian ASNB unit holder, age 18 or above.</li>
-      <li>Applicant must not be bankrupt and must be of sound mind.</li>
-      <li>Minimum 1,000 units in each registered fund, excluding units under financing, collateral or EPF Members Investment Scheme.</li>
-      <li>The 1,000-unit minimum must be maintained in each registered fund during the Trust Declaration period.</li>
-      <li>Up to 10 individual Donees; Donees may be Malaysian or non-Malaysian and of any religion.</li>
-      <li>A legal guardian must be appointed for a Donee below 18 years old.</li>
-    </ul>
-  </div>
-</div>
-<p class="hint">The eligibility summaries above reflect ASNB's published information. Fund eligibility, ownership, financing / collateral arrangements, documentation and other deed conditions still apply. A conventional will has separate legal requirements; seek qualified legal advice for advice on your circumstances.</p>
-</div>
-
-<div class="card">
-<h2>4. Claim Settlement Timeline Comparison</h2>
-<div class="results-grid">
-  <div class="result-box profit"><h3>Hibah Amanah / Trust Declaration</h3><div class="value">21 days</div><p class="hint">ASNB's published comparison: transfer of units only.</p></div>
-  <div class="result-box"><h3>Conventional Will</h3><div class="value">18 months</div><p class="hint">ASNB's illustrative comparison, including probate and claim steps.</p></div>
-  <div class="result-box warning"><h3>Without Estate Planning</h3><div class="value">3 years</div><p class="hint">ASNB's illustrative comparison for estate administration.</p></div>
-</div>
-<p class="hint">These are indicative comparisons published by ASNB, not guaranteed processing times. Actual duration depends on documentation, estate complexity, court / authority processes and other circumstances. The 21-day figure is specifically stated for transfer of units only.</p>
-</div>
-
-<div class="card">
-<h2>5. ASNB Estate-Planning Claim Fee Calculator</h2>
-<p>Estimate the progressive claim fee for Hibah Amanah or Trust Declaration using ASNB's published fee tiers. The applicable rate is the prevailing rate when the claim is paid.</p>
-<div class="scrollable-table">
-<table class="asnb-table">
-<thead><tr><th>Investment balance portion</th><th>Rate</th><th>Calculated fee</th></tr></thead>
-<tbody>
-<tr><td>First RM25,000</td><td>1.50%</td><td id="legacyTier1">RM 0.00</td></tr>
-<tr><td>Next RM225,000</td><td>1.00%</td><td id="legacyTier2">RM 0.00</td></tr>
-<tr><td>Next RM250,000</td><td>0.50%</td><td id="legacyTier3">RM 0.00</td></tr>
-<tr><td>Next RM500,000</td><td>0.25%</td><td id="legacyTier4">RM 0.00</td></tr>
-<tr><td>Remaining balance</td><td>0.10%</td><td id="legacyTier5">RM 0.00</td></tr>
-</tbody>
-</table>
-</div>
-<div class="form-grid">
-  <div class="input-group"><label for="legacySST">Include 8% SST in estimate?</label><select id="legacySST"><option value="no">No — show fee before SST</option><option value="yes">Yes — illustrative 8% SST</option></select></div>
-</div>
-<div class="results-grid">
-  <div class="result-box"><h3>Progressive Claim Fee</h3><div class="value" id="legacyClaimFee">RM 0.00</div></div>
-  <div class="result-box"><h3>Illustrative SST</h3><div class="value" id="legacySSTAmount">RM 0.00</div></div>
-  <div class="result-box warning"><h3>Estimated Claim Fee Total</h3><div class="value" id="legacyFeeTotal">RM 0.00</div></div>
-  <div class="result-box profit"><h3>Estimated Balance After Claim Fee</h3><div class="value" id="legacyNetBalance">RM 0.00</div></div>
-</div>
-<div class="result-box">
-  <h3>Other published ASNB service fees</h3>
-  <div class="results-grid">
-    <div><strong>Registration</strong><div class="value">RM180</div></div>
-    <div><strong>Additional registration</strong><div class="value">RM90</div></div>
-    <div><strong>Revocation</strong><div class="value">RM70</div></div>
-    <div><strong>Change of Donee / guardian / fund</strong><div class="value">RM20</div></div>
-    <div><strong>Annual administration</strong><div class="value">RM10</div></div>
-  </div>
-  <p class="hint">These are separate service fees and are not automatically deducted in the claim-fee calculation above. 8% SST applies to relevant fee charges where applicable. Confirm the current fee schedule with ASNB.</p>
-</div>
-<p class="hint">This calculator estimates ASNB's Hibah Amanah / Trust Declaration claim fee only. It is not a general probate, lawyer, executor or total-estate administration fee calculator. The estimate excludes other charges and transaction effects.</p>
-</div>
-
-<div class="card">
-<h2>6. Beneficiary Distribution Simulator</h2>
-<p>Illustrate how an ASNB fund balance could be divided among three example beneficiaries. The percentages must total 100% for the illustration to be valid.</p>
-<div class="form-grid">
-  <div class="input-group"><label for="legacyBeneficiary1">Beneficiary A — allocation (%)</label><input id="legacyBeneficiary1" type="number" min="0" max="100" step="0.1" value="50" /></div>
-  <div class="input-group"><label for="legacyBeneficiary2">Beneficiary B — allocation (%)</label><input id="legacyBeneficiary2" type="number" min="0" max="100" step="0.1" value="30" /></div>
-  <div class="input-group"><label for="legacyBeneficiary3">Beneficiary C — allocation (%)</label><input id="legacyBeneficiary3" type="number" min="0" max="100" step="0.1" value="20" /></div>
-</div>
-<div class="results-grid">
-  <div class="result-box"><h3>Beneficiary A</h3><div class="value" id="legacyShare1">RM 0.00</div><p class="hint" id="legacySharePct1">50.0%</p></div>
-  <div class="result-box"><h3>Beneficiary B</h3><div class="value" id="legacyShare2">RM 0.00</div><p class="hint" id="legacySharePct2">30.0%</p></div>
-  <div class="result-box"><h3>Beneficiary C</h3><div class="value" id="legacyShare3">RM 0.00</div><p class="hint" id="legacySharePct3">20.0%</p></div>
-  <div class="result-box"><h3>Total Allocation</h3><div class="value" id="legacyAllocationTotal">100.0%</div><p class="hint" id="legacyAllocationStatus">Valid illustration</p></div>
-</div>
-<p class="hint">This is a mathematical illustration, not a legal recommendation or a will-writing tool. ASNB requires the full registered fund balance to be allocated among the named Donees under its deed. Actual distribution must follow the signed deed, applicable terms and relevant law. For a conventional will or wider estate, obtain qualified legal advice.</p>
-</div>
-
-<div class="card">
-<h2>7. Official References &amp; Disclaimer</h2>
-<ul>
-  <li><a href="https://www.asnb.com.my/hibah-amanah" target="_blank" rel="noopener">ASNB Hibah Amanah — eligibility, process and fees</a></li>
-  <li><a href="https://www.asnb.com.my/pengisytiharan-amanah" target="_blank" rel="noopener">ASNB Trust Declaration — eligibility, process and fees</a></li>
-  <li><a href="https://www.asnb.com.my/fee-and-charge/" target="_blank" rel="noopener">ASNB Fee &amp; Charges</a></li>
-</ul>
-<p class="hint">Educational use only. Information and fee rates may change. Always verify the latest ASNB terms, deed, fee schedule and applicable law before making an estate-planning decision. This dashboard does not provide legal, tax, Shariah or financial advice.</p>
 </div>
 </section>
 
@@ -1245,7 +1030,7 @@ window.onload = function () {
 
         const rowsEl = document.getElementById('allocationRows');
         if (rowsEl) {
-            rowsEl.innerHTML = `<tr><td>Fixed Price</td><td>ASB / ASM</td><td>${fixedPct}%</td><td>${formatRM(fixed)}</td></tr><tr><td>Variable Price</td><td>ASN Imbang 2 / ASN Equity 5</td><td>${variablePct}%</td><td>${formatRM(variable)}</td></tr>`;
+            rowsEl.innerHTML = `<tr><td>Fixed Price</td><td>ASB / ASB 2</td><td>${fixedPct}%</td><td>${formatRM(fixed)}</td></tr><tr><td>Variable Price</td><td>ASN Imbang 2 / ASN Equity 5</td><td>${variablePct}%</td><td>${formatRM(variable)}</td></tr>`;
         }
 
         const canvas = document.getElementById('hybridChart');
@@ -1322,155 +1107,9 @@ window.onload = function () {
     if (covrCoveredType) covrCoveredType.addEventListener('change', updateCOVRCalculator);
     updateCOVRCalculator();
 
-    // Trust & Will Planning: status, progressive ASNB claim fee and beneficiary illustration
-    const legacyStatus = document.getElementById('legacyStatus');
-    const legacyStatusLabels = {
-        none: 'No ASNB estate-planning registration',
-        hibah: 'ASNB Hibah Amanah',
-        trust: 'ASNB Trust Declaration',
-        will: 'Conventional Will'
-    };
-    function updateLegacyStatus() {
-        if (!legacyStatus) return;
-        const status = legacyStatus.value;
-        const statusText = document.getElementById('legacyStatusText');
-        const statusNote = document.getElementById('legacyStatusNote');
-        if (statusText) statusText.textContent = legacyStatusLabels[status] || '';
-        if (statusNote) {
-            const notes = {
-                none: 'No ASNB Hibah Amanah or Trust Declaration registration is selected.',
-                hibah: 'Hibah Amanah is intended for eligible Muslim Malaysian unit holders. Check the deed and current ASNB conditions.',
-                trust: 'Trust Declaration is intended for eligible non-Muslim Malaysian unit holders. Check the deed and current ASNB conditions.',
-                will: 'A conventional will follows separate legal and probate requirements. The selection does not confirm that a will is valid or sufficient.'
-            };
-            statusNote.textContent = notes[status] || '';
-        }
-    }
-    if (legacyStatus) legacyStatus.addEventListener('change', updateLegacyStatus);
-
-    function updateLegacyCalculators() {
-        const balance = Math.max(0, getNumber('estateBalance'));
-        const tiers = [
-            { cap: 25000, rate: 0.015 },
-            { cap: 225000, rate: 0.01 },
-            { cap: 250000, rate: 0.005 },
-            { cap: 500000, rate: 0.0025 },
-            { cap: Infinity, rate: 0.001 }
-        ];
-        let remaining = balance;
-        let claimFee = 0;
-        tiers.forEach((tier, index) => {
-            const portion = Math.min(remaining, tier.cap);
-            const fee = portion * tier.rate;
-            remaining = Math.max(0, remaining - portion);
-            claimFee += fee;
-            const cell = document.getElementById('legacyTier' + (index + 1));
-            if (cell) cell.textContent = formatRM(fee);
-        });
-        const sstSelect = document.getElementById('legacySST');
-        const includeSST = !!sstSelect && sstSelect.value === 'yes';
-        const sst = includeSST ? claimFee * 0.08 : 0;
-        const totalFee = claimFee + sst;
-        const setLegacyText = (id, value) => {
-            const el = document.getElementById(id);
-            if (el) el.textContent = formatRM(value);
-        };
-        setLegacyText('legacyClaimFee', claimFee);
-        setLegacyText('legacySSTAmount', sst);
-        setLegacyText('legacyFeeTotal', totalFee);
-        setLegacyText('legacyNetBalance', Math.max(0, balance - totalFee));
-
-        const percentages = [1, 2, 3].map(n => Math.max(0, getNumber('legacyBeneficiary' + n)));
-        const allocationTotal = percentages.reduce((sum, value) => sum + value, 0);
-        percentages.forEach((pct, index) => {
-            const amount = balance * pct / 100;
-            setLegacyText('legacyShare' + (index + 1), amount);
-            const pctEl = document.getElementById('legacySharePct' + (index + 1));
-            if (pctEl) pctEl.textContent = pct.toFixed(1) + '%';
-        });
-        const totalEl = document.getElementById('legacyAllocationTotal');
-        const statusEl = document.getElementById('legacyAllocationStatus');
-        if (totalEl) totalEl.textContent = allocationTotal.toFixed(1) + '%';
-        const valid = Math.abs(allocationTotal - 100) < 0.000001;
-        if (statusEl) {
-            statusEl.textContent = valid ? 'Valid illustration — allocation totals 100%' : 'Adjust percentages so the total equals 100%';
-            statusEl.style.color = valid ? '' : '#b45309';
-        }
-    }
-    ['estateBalance', 'legacySST', 'legacyBeneficiary1', 'legacyBeneficiary2', 'legacyBeneficiary3'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) {
-            el.addEventListener('input', updateLegacyCalculators);
-            el.addEventListener('change', updateLegacyCalculators);
-        }
-    });
-    updateLegacyStatus();
-    updateLegacyCalculators();
-
-    // FPSP 2026 calculator
-    const fpspPackageSelect = document.getElementById('fpspPackage');
-    function formatFPSPRM(value) {
-        return 'RM ' + value.toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-    function updateFPSPPackage() {
-        const packageOne = !fpspPackageSelect || fpspPackageSelect.value === '1';
-        const funds = packageOne ? 'ASN Sara 1 / ASN Sara 2 / ASN Sukuk' : 'ASN Equity 5 / ASN Imbang 2';
-        const title = document.getElementById('fpspPackageTitle');
-        const variableFunds = document.getElementById('fpspVariableFunds');
-        const variableFundResult = document.getElementById('fpspVariableFundResult');
-        const lockPeriod = document.getElementById('fpspLockPeriod');
-        if (title) title.textContent = packageOne ? 'Package 1' : 'Package 2';
-        if (variableFunds) variableFunds.textContent = funds;
-        if (variableFundResult) variableFundResult.textContent = funds;
-        if (lockPeriod) lockPeriod.textContent = packageOne ? '3 months' : '1 month';
-        calculateFPSP();
-    }
-    function calculateFPSP() {
-        const capitalInput = document.getElementById('fpspCapital');
-        const capital = Math.max(0, Number.parseFloat(capitalInput?.value) || 0);
-        const fixedRate = (Number.parseFloat(document.getElementById('fpspFixedRate')?.value) || 0) / 100;
-        const variableRate = (Number.parseFloat(document.getElementById('fpspVariableRate')?.value) || 0) / 100;
-        const message = document.getElementById('fpspInputMessage');
-        const validCapital = capital >= 10000 && capital <= 30000;
-        if (message) message.textContent = validCapital ? '' : 'Please enter an investment amount between RM10,000 and RM30,000 for this illustrative FPSP 2026 calculator.';
-        if (capitalInput) capitalInput.setCustomValidity(validCapital ? '' : 'Enter an amount from RM10,000 to RM30,000.');
-        const fixedAmount = capital * 0.40;
-        const variableAmount = capital * 0.60;
-        const salesChargeRateInput = document.getElementById('fpspSalesChargeRate');
-        const salesChargeRate = Math.max(0, Number.parseFloat(salesChargeRateInput?.value) || 0) / 100;
-        const salesCharge = variableAmount * salesChargeRate;
-        const netVariableAmount = variableAmount - salesCharge;
-        const netInvestedCapital = fixedAmount + netVariableAmount;
-        const fixedReturn = fixedAmount * fixedRate;
-        const variableReturn = netVariableAmount * variableRate;
-        const totalReturn = fixedReturn + variableReturn;
-        const endingValue = netInvestedCapital + totalReturn;
-        const display = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = formatFPSPRM(value); };
-        display('fpspFixedAmount', fixedAmount);
-        display('fpspVariableAmount', variableAmount);
-        display('fpspCharge', salesCharge);
-        display('fpspNetCapital', netInvestedCapital);
-        display('fpspFixedReturn', fixedReturn);
-        display('fpspVariableReturn', variableReturn);
-        display('fpspReturn', totalReturn);
-        display('fpspEnding', endingValue);
-    }
-    if (fpspPackageSelect) fpspPackageSelect.addEventListener('change', updateFPSPPackage);
-    ['fpspCapital', 'fpspFixedRate', 'fpspVariableRate', 'fpspSalesChargeRate'].forEach(id => {
-        const input = document.getElementById(id);
-        if (input) {
-            input.addEventListener('input', calculateFPSP);
-            input.addEventListener('change', calculateFPSP);
-        }
-    });
-    const fpspCalculateButton = document.getElementById('calculateFPSP');
-    if (fpspCalculateButton) fpspCalculateButton.addEventListener('click', calculateFPSP);
-    updateFPSPPackage();
-
     // Campaigns ticker
     const asnbCampaigns = [
         { tag: 'FEATURED CAMPAIGN', title: 'ASB Plus Investment Package', text: 'Explore a combination of fixed-price and variable-price funds, with package features and terms published by ASNB.', url: 'https://www.asnb.com.my/campaign/asb-plus-investment-package', link: 'View ASB Plus details' },
-        { tag: 'FPSP 2026', title: 'Financial Planning Solution Package', text: 'Explore ASNB’s 2026 package combining selected fixed-price and variable-price funds.', url: 'https://www.asnb.com.my/campaign/fpsp-2026/', link: 'View FPSP 2026 details' },
         { tag: 'PROTECTION', title: 'ASNB COVR Hidupmu', text: 'Learn about ASNB COVR protection options and the current campaign information.', url: 'https://www.asnb.com.my/campaign/', link: 'View ASNB campaign details' },
         { tag: 'INVESTMENT UPDATE', title: 'Unlock ASM – First ASM Investment Special', text: 'ASNB lists a first-investment special for eligible investors.', url: 'https://www.asnb.com.my/campaign/unlock-asm', link: 'View ASM campaign details' }
     ];
@@ -1493,6 +1132,79 @@ window.onload = function () {
     if (nextBtn) nextBtn.addEventListener('click', () => showAsnbCampaign(asnbCampaignIndex + 1));
     setInterval(() => showAsnbCampaign(asnbCampaignIndex + 1), 8000);
 };
+</script>
+<script>
+(function(){
+// name, type (F fixed, E equity, B balanced/conservative/sukuk), return %, charge %, Bumiputera only, cap RM
+const F=[['ASB','F',5.75,0,1,300000],['ASB 2','F',5.5,0,1,300000],['ASB 3 Didik','F',5.5,0,1],['ASM','F',5,0],['ASM 2 Wawasan','F',5,0],['ASM 3','F',5,0],
+['ASN','E',5.5,2,1],['ASN Equity 2','E',6,2,1],['ASN Equity 3','E',6,2],['ASN Equity 5','E',6,2],['ASN Equity Global','E',7,2],
+['ASN Imbang 1','B',5.25,2],['ASN Imbang 2','B',5.5,2],['ASN Imbang 3 Global','B',5.75,2],['ASN Sara 1','B',4.75,2],['ASN Sara 2','B',4.5,2],['ASN Sukuk','B',4.25,2]];
+const $=id=>document.getElementById(id), num=id=>Math.max(0,parseFloat($(id).value)||0);
+// Result of investing RM1 (monthly, or once) for n months; dividends credited yearly
+function sim(method,n,rate,charge){let bal=0,acc=0,out=[];for(let m=1;m<=n;m++){if(method=='monthly'||m==1)bal+=1/(1+charge);acc+=bal*rate/12;if(m%12==0||m==n){bal+=acc;acc=0;out.push({value:bal,paid:method=='monthly'?m:1});}}return out;}
+function solve(i,method,n,shift=0){const r=Math.max(0,F[i][2]+shift)/100,c=F[i][3]/100,price=1,end=sim(method,n,r,c).pop();
+ const per=$('tgType').value=='profit'?end.value-end.paid:end.value/price,T=num('tgAmount');
+ return {per,end,r,c,price,need:per>0?Math.ceil(T/per):Infinity};}
+const money=v=>isFinite(v)?formatRM(v):'Not reachable';
+const dur=n=>n?`${Math.floor(n/12)} yr ${n%12} mth`:'Over 50 years';
+function timeFor(i,method,budget){if(budget<10)return 0;for(let n=1;n<=600;n++){if(solve(i,method,n).per*budget>=num('tgAmount'))return n;}return 0;}
+function run(){
+ const years=Math.min(50,Math.max(1,num('tgYears'))),n=Math.round(years*12),bumi=$('tgWho').value=='bumi',risk=$('tgRisk').value;
+ let kind=risk=='low'||years<3?'F':(risk=='high'&&years>=5?'E':'B'), pref=$('tgPrice').value;
+ if(pref=='fixed')kind='F'; if(pref=='variable'&&kind=='F')kind='B';
+ plan=null;
+ if(!num('tgAmount')){$('tgResults').innerHTML='';$('tgWhy').textContent='Enter a target amount above zero to see your plan.';return;}
+ const ids=F.map((f,i)=>i).filter(i=>F[i][1]==kind&&(bumi||!F[i][4]));
+ const best=ids.sort((a,b)=>solve(a,'monthly',n).need-solve(b,'monthly',n).need)[0];
+ const m=solve(best,'monthly',n),l=solve(best,'lump',n),budget=num('tgMonthly'),cash=num('tgLump');
+ let method=$('tgMethod').value;
+ if(method=='auto')method=l.need<=cash?'lump':(m.need<=budget?'monthly':(timeFor(best,'lump',cash)&&(!timeFor(best,'monthly',budget)||timeFor(best,'lump',cash)<timeFor(best,'monthly',budget))?'lump':'monthly'));
+ const pick=method=='lump'?l:m, have=method=='lump'?cash:budget, fits=pick.need<=have, t=timeFor(best,method,have);
+ const amount=Math.max(10,pick.need), paid=amount*pick.end.paid, value=amount*pick.end.value, low=solve(best,method,n,-2);
+ const box=(h,v,c='')=>`<div class="result-box ${c}"><h3>${h}</h3><div class="value">${v}</div></div>`;
+ $('tgResults').innerHTML=box('Suggested fund',F[best][0],'profit')+box('Price type',kind=='F'?'Fixed (RM1.00)':'Variable (NAV)')+box('How to invest',method=='lump'?'One lump sum':'Monthly')+
+  box('Amount to invest',money(amount)+(method=='monthly'?' / month':''),'profit')+box('Invest for',dur(n))+box('Fits your budget?',fits?'Yes':'Short by '+money(pick.need-have),fits?'profit':'warning')+
+  box('Time needed with your '+money(have),dur(t))+box('Total you pay in',money(paid))+box('Estimated value',money(value))+box('Estimated profit',money(value-paid),'profit')+
+  box('Estimated units',isFinite(value)?formatNumber(value/pick.price):'-')+box('If return is 2 points lower',money(amount*low.end.value),'warning');
+ let why=`${kind=='F'?'A fixed price suits a low-risk or short (under 3 years) goal, or your price choice.':kind=='E'?'High risk comfort and 5 years or more allow an equity fund.':'A balanced, conservative or sukuk fund limits the swings of a variable price.'} ${F[best][0]} needs the smallest amount among eligible funds of this group, assuming ${F[best][2]}% a year.`;
+ if(risk=='low'&&kind!='F')why+=' Note: variable prices can fall, which does not match your low risk comfort.';
+ if(num('tgAge')<18)why+=' Under 18: a parent or guardian must open and manage the account.';
+ if(F[best][5]&&paid>F[best][5])why+=` This exceeds the ${money(F[best][5])} limit for ${F[best][0]}, so split the rest into another fund.`;
+ $('tgWhy').textContent=why;
+ if(isFinite(amount))plan={type:$('tgType').value,target:num('tgAmount'),fund:F[best][0],kind,rate:F[best][2],method,amount,n,paid,value,fits,short:pick.need-have,t};
+ if(window.Chart&&isFinite(amount)){if(window.tgChartObj)window.tgChartObj.destroy();const y=sim(method,n,pick.r,pick.c);
+  window.tgChartObj=new Chart($('tgChart'),{type:'bar',data:{labels:y.map((_,k)=>'Year '+(k+1)),datasets:[{label:'Paid in',data:y.map(o=>o.paid*amount),backgroundColor:'#173650'},{label:'Estimated value',data:y.map(o=>o.value*amount),backgroundColor:'#0e8b83'}]},options:{responsive:true,maintainAspectRatio:false}});}
+}
+let plan=null;
+function flowPDF(){
+ if(!plan||!window.jspdf){alert(plan?'PDF library could not be loaded.':'Enter a target first.');return;}
+ const d=new window.jspdf.jsPDF(),p=plan,every=p.method=='monthly';
+ const text=(t,x,y,size,bold,col)=>{d.setFont('helvetica',bold?'bold':'normal');d.setFontSize(size);d.setTextColor(col||'#10243a');d.text(t,x,y,{align:'center'});};
+ const box=(x,y,w,h,title,lines,fill,edge)=>{d.setFillColor(fill);d.setDrawColor(edge);d.setLineWidth(1);d.roundedRect(x,y,w,h,4,4,'FD');text(title,x+w/2,y+8,11,false,'#475569');
+  let yy=y+16;lines.forEach(l=>{d.setFontSize(14);d.splitTextToSize(l,w-8).forEach(r=>{text(r,x+w/2,yy,14,true);yy+=6;});});};
+ const arrow=(x,y1,y2)=>{d.setDrawColor('#64748b');d.setFillColor('#64748b');d.setLineWidth(1);d.line(x,y1,x,y2-3);d.triangle(x-2.5,y2-3,x+2.5,y2-3,x,y2,'F');};
+ text('My Investment Plan',105,18,22,true);text('Follow the arrows from top to bottom',105,25,11);
+ const goal=p.type=='profit'?`Earn ${formatRM(p.target)} profit`:`Collect ${formatNumber(p.target)} units`;
+ box(35,31,140,24,'1. My goal',[goal],'#e8f5f3','#0e8b83');arrow(105,55,63);
+ box(35,63,140,24,'2. Where my money goes',[`${p.fund} (${p.kind=='F'?'price stays at RM1':'price goes up and down'})`],'#e0f2fe','#0284c7');arrow(105,87,95);
+ box(35,95,140,30,'3. What I do',[every?`Save ${formatRM(p.amount)} every month`:`Put in ${formatRM(p.amount)} once`,`Keep it for ${dur(p.n)}`],'#fef3c7','#e3a52e');arrow(105,125,133);
+ box(35,133,140,36,'4. What I may get',[`I put in ${formatRM(p.paid)}`,`It may grow to ${formatRM(p.value)}`,`Extra money: ${formatRM(p.value-p.paid)}`],'#ecfdf5','#10a37f');arrow(105,169,177);
+ d.setFillColor('#ffffff');d.setDrawColor('#173650');d.lines([[38,15],[-38,15],[-38,-15],[38,-15]],105,177,[1,1],'FD',true);
+ text('Can I afford it?',105,194,12,true);
+ d.setDrawColor('#64748b');d.line(67,192,55,192);d.line(143,192,155,192);arrow(55,192,215);arrow(155,192,215);
+ text('YES',60,188,12,true);text('NOT YET',150,188,12,true);
+ const on=['#d1fae5','#10a37f'],warn=['#fef3c7','#d97706'],off=['#f1f5f9','#cbd5e1'];
+ box(12,215,88,42,'',[every?'Start saving this month':'Invest the money now'],...(p.fits?on:off));
+ box(110,215,88,42,'',p.fits?['Save more or wait longer']:[`Find ${formatRM(p.short)} more${every?' a month':''}`,p.t?`or wait ${dur(p.t)}`:'or lower the goal'],...(p.fits?off:warn));
+ text('MY ANSWER',p.fits?56:154,222,11,true);
+ text(`This is an estimate, not a promise. It assumes ${p.rate}% a year${p.kind=='F'?'':', a 2% sales charge and RM1.00 per unit'}.`,105,272,9);
+ text(p.kind=='F'?'Returns can change. Check the latest terms with ASNB.':'Prices can fall and you can lose money. Check the latest terms with ASNB.',105,278,9);
+ d.save('My_Investment_Plan_Flowchart.pdf');
+}
+$('tgPdf').addEventListener('click',flowPDF);
+$('module-target').addEventListener('input',run);
+run();
+})();
 </script>
 </body>
 </html>
