@@ -333,7 +333,7 @@ body{padding:0;background:#f3f6fa}.app-shell{display:flex;min-height:100vh}
 </div>
 <div class="input-group">
 <label for="dividendRate">Expected Dividend Rate (%)</label>
-<input id="dividendRate" step="0.05" type="number" value="5.75"/>
+<input id="dividendRate" step="0.05" type="number" value="6"/>
 </div>
 <div class="input-group">
 <label for="worstRate">Worst-Case Rate (%)</label>
@@ -510,12 +510,11 @@ body{padding:0;background:#f3f6fa}.app-shell{display:flex;min-height:100vh}
 <div class="input-group"><label for="tgMonthly">Monthly budget (RM)</label><input id="tgMonthly" type="number" min="0" value="500" /></div>
 <div class="input-group"><label for="tgLump">Lump sum available now (RM)</label><input id="tgLump" type="number" min="0" value="5000" /></div>
 <div class="input-group"><label for="tgAge">Investor age</label><input id="tgAge" type="number" min="0" value="30" /></div>
+<div class="input-group"><label for="tgClass">Unit class</label><select id="tgClass"><option value="A">Class A</option><option value="B">Class B (zakat 2.57% of dividend)</option></select></div>
 <div class="input-group"><label for="tgWho">Investor category</label><select id="tgWho"><option value="bumi">Bumiputera</option><option value="other">Non-Bumiputera</option></select></div>
-<div class="input-group"><label for="tgRisk">Risk comfort</label><select id="tgRisk"><option value="low">Low: avoid price drops</option><option value="mid">Medium: some ups and downs</option><option value="high">High: growth, can fall</option></select></div>
-<div class="input-group"><label for="tgPrice">Price type</label><select id="tgPrice"><option value="auto">Recommend for me</option><option value="fixed">Fixed price</option><option value="variable">Variable price</option></select></div>
 <div class="input-group"><label for="tgMethod">How to invest</label><select id="tgMethod"><option value="auto">Recommend for me</option><option value="monthly">Monthly</option><option value="lump">Lump sum</option></select></div>
 </div></div>
-<div class="card"><h2>2. Your Plan</h2><div class="results-grid" id="tgResults" aria-live="polite"></div><p class="hint" id="tgWhy"></p><div class="chart-container"><canvas id="tgChart"></canvas></div><button type="button" class="secondary" id="tgPdf">Export My Plan Flowchart to PDF</button><p class="hint">Estimates only, not advice or a guarantee. Returns are assumptions; variable-price funds also assume a 2% sales charge and a RM1.00 unit price. Variable prices can fall and you can lose capital. Check current prices, eligibility and terms with ASNB.</p></div>
+<div class="card"><h2>2. Your Plan</h2><div class="input-group"><label for="tgFund">Suggested fund (tap to choose another fund)</label><select id="tgFund"></select></div><div class="results-grid" id="tgResults" aria-live="polite"></div><p class="hint" id="tgWhy"></p><div class="chart-container"><canvas id="tgChart"></canvas></div><button type="button" class="secondary" id="tgPdf">Export My Plan Flowchart to PDF</button><p class="hint">Estimates only, not advice or a guarantee. Fixed-price funds only. Returns are assumptions based on declared rates and may change. Check eligibility and terms with ASNB.</p></div>
 </section>
 
 <!-- 5. ZAKAT CALCULATOR (Class A first, Class B second) -->
@@ -541,7 +540,7 @@ body{padding:0;background:#f3f6fa}.app-shell{display:flex;min-height:100vh}
   <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 0;">Shows how Class B auto-deducts 2.57% Zakat directly from your annual dividend payout.</p>
   <div class="form-grid">
     <div class="input-group"><label for="classbPrincipal">Total ASB Investment (RM)</label><input id="classbPrincipal" type="number" value="10000"/></div>
-    <div class="input-group"><label for="classbGrossRate">Gross Dividend Rate (%)</label><input id="classbGrossRate" step="0.05" type="number" value="5.75"/></div>
+    <div class="input-group"><label for="classbGrossRate">Gross Dividend Rate (%)</label><input id="classbGrossRate" step="0.05" type="number" value="6"/></div>
     <div class="input-group"><label for="classbZakatRate">Class B Zakat Rate (%)</label><input id="classbZakatRate" step="0.01" type="number" value="2.57"/></div>
   </div>
   <div class="results-grid">
@@ -1136,9 +1135,8 @@ window.onload = function () {
 <script>
 (function(){
 // name, type (F fixed, E equity, B balanced/conservative/sukuk), return %, charge %, Bumiputera only, cap RM
-const F=[['ASB','F',5.75,0,1,300000],['ASB 2','F',5.5,0,1,300000],['ASB 3 Didik','F',5.5,0,1],['ASM','F',5,0],['ASM 2 Wawasan','F',5,0],['ASM 3','F',5,0],
-['ASN','E',5.5,2,1],['ASN Equity 2','E',6,2,1],['ASN Equity 3','E',6,2],['ASN Equity 5','E',6,2],['ASN Equity Global','E',7,2],
-['ASN Imbang 1','B',5.25,2],['ASN Imbang 2','B',5.5,2],['ASN Imbang 3 Global','B',5.75,2],['ASN Sara 1','B',4.75,2],['ASN Sara 2','B',4.5,2],['ASN Sukuk','B',4.25,2]];
+const F=[['ASB','F',6,0,1,300000],['ASB 2','F',5.5,0,1,300000],['ASB 3 Didik','F',5.5,0,1],['ASM','F',5,0],['ASM 2 Wawasan','F',5,0],['ASM 3','F',5,0],];
+const BASE=F.map(f=>f[2]);
 const $=id=>document.getElementById(id), num=id=>Math.max(0,parseFloat($(id).value)||0);
 // Result of investing RM1 (monthly, or once) for n months; dividends credited yearly
 function sim(method,n,rate,charge){let bal=0,acc=0,out=[];for(let m=1;m<=n;m++){if(method=='monthly'||m==1)bal+=1/(1+charge);acc+=bal*rate/12;if(m%12==0||m==n){bal+=acc;acc=0;out.push({value:bal,paid:method=='monthly'?m:1});}}return out;}
@@ -1149,25 +1147,27 @@ const money=v=>isFinite(v)?formatRM(v):'Not reachable';
 const dur=n=>n?`${Math.floor(n/12)} yr ${n%12} mth`:'Over 50 years';
 function timeFor(i,method,budget){if(budget<10)return 0;for(let n=1;n<=600;n++){if(solve(i,method,n).per*budget>=num('tgAmount'))return n;}return 0;}
 function run(){
- const years=Math.min(50,Math.max(1,num('tgYears'))),n=Math.round(years*12),bumi=$('tgWho').value=='bumi',risk=$('tgRisk').value;
- let kind=risk=='low'||years<3?'F':(risk=='high'&&years>=5?'E':'B'), pref=$('tgPrice').value;
- if(pref=='fixed')kind='F'; if(pref=='variable'&&kind=='F')kind='B';
+ const zk=$('tgClass').value=='B'?1-0.0257:1;F.forEach((f,i)=>f[2]=BASE[i]*zk);
+ const years=Math.min(50,Math.max(1,num('tgYears'))),n=Math.round(years*12),bumi=$('tgWho').value=='bumi';
+ const kind='F';
  plan=null;
  if(!num('tgAmount')){$('tgResults').innerHTML='';$('tgWhy').textContent='Enter a target amount above zero to see your plan.';return;}
  const ids=F.map((f,i)=>i).filter(i=>F[i][1]==kind&&(bumi||!F[i][4]));
- const best=ids.sort((a,b)=>solve(a,'monthly',n).need-solve(b,'monthly',n).need)[0];
+ const sug=ids.sort((a,b)=>solve(a,'monthly',n).need-solve(b,'monthly',n).need)[0];
+ const chosen=$('tgFund').value,own=chosen!==''&&+chosen!==sug&&(bumi||!F[+chosen][4]),best=own?+chosen:sug;
+ $('tgFund').innerHTML=F.map((f,i)=>`<option value="${i}" ${bumi||!f[4]?'':'disabled'}>${f[0]}</option>`).join('');
+ $('tgFund').value=String(best);
  const m=solve(best,'monthly',n),l=solve(best,'lump',n),budget=num('tgMonthly'),cash=num('tgLump');
  let method=$('tgMethod').value;
  if(method=='auto')method=l.need<=cash?'lump':(m.need<=budget?'monthly':(timeFor(best,'lump',cash)&&(!timeFor(best,'monthly',budget)||timeFor(best,'lump',cash)<timeFor(best,'monthly',budget))?'lump':'monthly'));
  const pick=method=='lump'?l:m, have=method=='lump'?cash:budget, fits=pick.need<=have, t=timeFor(best,method,have);
  const amount=Math.max(10,pick.need), paid=amount*pick.end.paid, value=amount*pick.end.value, low=solve(best,method,n,-2);
  const box=(h,v,c='')=>`<div class="result-box ${c}"><h3>${h}</h3><div class="value">${v}</div></div>`;
- $('tgResults').innerHTML=box('Suggested fund',F[best][0],'profit')+box('Price type',kind=='F'?'Fixed (RM1.00)':'Variable (NAV)')+box('How to invest',method=='lump'?'One lump sum':'Monthly')+
-  box('Amount to invest',money(amount)+(method=='monthly'?' / month':''),'profit')+box('Invest for',dur(n))+box('Fits your budget?',fits?'Yes':'Short by '+money(pick.need-have),fits?'profit':'warning')+
-  box('Time needed with your '+money(have),dur(t))+box('Total you pay in',money(paid))+box('Estimated value',money(value))+box('Estimated profit',money(value-paid),'profit')+
+ $('tgResults').innerHTML=box(own?'Your chosen fund':'Suggested fund',F[best][0],'profit')+box('Price type',kind=='F'?'Fixed (RM1.00)':'Variable (NAV)')+box('How to invest',method=='lump'?'One lump sum':'Monthly')+
+  box('Amount to finish in '+dur(n),money(amount)+(method=='monthly'?' / month':''),'profit')+box('Fits your budget?',fits?'Yes':'Short by '+money(pick.need-have),fits?'profit':'warning')+
+  box('Time needed if you invest '+money(have),dur(t),'profit')+box('Total you pay in',money(paid))+box('Estimated value',money(value))+box('Estimated profit',money(value-paid),'profit')+
   box('Estimated units',isFinite(value)?formatNumber(value/pick.price):'-')+box('If return is 2 points lower',money(amount*low.end.value),'warning');
- let why=`${kind=='F'?'A fixed price suits a low-risk or short (under 3 years) goal, or your price choice.':kind=='E'?'High risk comfort and 5 years or more allow an equity fund.':'A balanced, conservative or sukuk fund limits the swings of a variable price.'} ${F[best][0]} needs the smallest amount among eligible funds of this group, assuming ${F[best][2]}% a year.`;
- if(risk=='low'&&kind!='F')why+=' Note: variable prices can fall, which does not match your low risk comfort.';
+ let why=(own?`You chose ${F[best][0]}. The suggestion for your answers is ${F[sug][0]}.`:`${F[best][0]} needs the smallest amount among the fixed-price funds you can invest in.`)+` Calculated at ${F[best][2].toFixed(2)}% a year${$('tgClass').value=='B'?' after 2.57% zakat on the dividend':''}.`;
  if(num('tgAge')<18)why+=' Under 18: a parent or guardian must open and manage the account.';
  if(F[best][5]&&paid>F[best][5])why+=` This exceeds the ${money(F[best][5])} limit for ${F[best][0]}, so split the rest into another fund.`;
  $('tgWhy').textContent=why;
@@ -1197,12 +1197,12 @@ function flowPDF(){
  box(12,215,88,42,'',[every?'Start saving this month':'Invest the money now'],...(p.fits?on:off));
  box(110,215,88,42,'',p.fits?['Save more or wait longer']:[`Find ${formatRM(p.short)} more${every?' a month':''}`,p.t?`or wait ${dur(p.t)}`:'or lower the goal'],...(p.fits?off:warn));
  text('MY ANSWER',p.fits?56:154,222,11,true);
- text(`This is an estimate, not a promise. It assumes ${p.rate}% a year${p.kind=='F'?'':', a 2% sales charge and RM1.00 per unit'}.`,105,272,9);
+ text(`This is an estimate, not a promise. It assumes ${p.rate.toFixed(2)}% a year${p.kind=='F'?'':', a 2% sales charge and RM1.00 per unit'}.`,105,272,9);
  text(p.kind=='F'?'Returns can change. Check the latest terms with ASNB.':'Prices can fall and you can lose money. Check the latest terms with ASNB.',105,278,9);
  d.save('My_Investment_Plan_Flowchart.pdf');
 }
 $('tgPdf').addEventListener('click',flowPDF);
-$('module-target').addEventListener('input',run);
+$('module-target').addEventListener('input',e=>{if(['tgWho'].includes(e.target.id))$('tgFund').value='';run();});
 run();
 })();
 </script>
